@@ -1,0 +1,85 @@
+===============================
+Flight Ontology QA System
+===============================
+
+This project demonstrates a local Question Answering (QA) system over an RDF knowledge graph using:
+
+- LangChain for reasoning and SPARQL query generation
+- RDF/Turtle (.ttl) ontology as structured input
+- Ollama with a local LLM (e.g., LLaMA 3, Mistral) for answering questions
+- No OpenAI or internet required
+
+---
+
+ FEATURES
+-----------
+
+- Loads RDF `.ttl` files using rdflib
+- Uses LangChain's GraphSparqlQAChain for SPARQL-based reasoning
+- Generates answers through a local model via Ollama
+- Interactive terminal input for multiple natural language questions
+- Works completely offline (no API keys needed)
+
+---
+
+FILES INCLUDED
+------------------
+
+- `main.py`   → Main Python script to run QA
+- `flight_ontology-materialized.ttl` → RDF knowledge graph
+- `requirements.txt`  → Python dependencies
+- `README.txt` → Project documentation (this file)
+
+---
+
+ SETUP INSTRUCTIONS
+----------------------
+
+1. Create and enter your project folder.
+
+2. Create a virtual environment (optional but recommended):
+
+   Windows:
+       python -m venv venv
+       venv\Scripts\activate
+
+
+3. Install required Python packages:
+
+   pip install -r requirements.txt
+
+4. Install and launch Ollama:
+
+   - Download Ollama from: https://ollama.com/download
+   - Update the locaiton in environment steup
+   - In a new terminal, run:
+
+     ollama run llama3
+
+   Wait for it to finish loading (`>>>` prompt appears).
+
+5. Run your QA system:
+
+   python main.py
+
+---
+
+ EXAMPLE QUESTIONS TO TRY
+----------------------------
+
+- How many flights are in the graph?
+- What are the callsigns of all flights?
+- List all airlines operating flights.
+- Which cities are origin cities?
+- How many distinct aircraft are in use?
+
+---
+ TO EXIT
+-----------
+
+Type:
+    exit
+at the prompt to close the QA system.
+
+---
+
